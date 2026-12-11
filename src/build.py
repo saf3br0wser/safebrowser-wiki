@@ -15,8 +15,8 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
-CATS = ["Overview", "Getting started", "Features", "Versions", "Privacy and data", "Help"]
-CAT_ICON = {"Getting started": "addurl", "Features": "pages", "Versions": "update", "Privacy and data": "password", "Help": "settings", "Overview": "true"}
+CATS = ["Overview", "Getting started", "Features", "Versions", "Privacy and data", "Under the hood", "Help"]
+CAT_ICON = {"Getting started": "addurl", "Features": "pages", "Versions": "update", "Privacy and data": "password", "Help": "settings", "Overview": "true", "Under the hood": "plugins"}
 REPO = "https://github.com/saf3br0wser/safebrowser-wiki"
 TODAY = datetime.date.today().strftime("%-d %B %Y")
 MARK = '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#30C963"/><circle cx="27" cy="27" r="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M36.5 36.5 48 50" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/></svg>'
@@ -123,7 +123,7 @@ BLOCKS = {"cards": cards, "versions": versions, "vtable": vtable, "roadmap": roa
 
 
 def render(a):
-    md = markdown.Markdown(extensions=["tables", "def_list", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-2"}})
+    md = markdown.Markdown(extensions=["tables", "def_list", "toc", "sane_lists", "fenced_code"], extension_configs={"toc": {"toc_depth": "2-2"}})
     body = md.convert(re.sub(r"\{\{(\w+)\}\}", lambda m: f"<div>BLOCK_{m.group(1)}</div>", a["md"]))
     body = re.sub(r"<div>BLOCK_(\w+)</div>", lambda m: BLOCKS[m.group(1)](), body)
     body = re.sub(r"<p><em>(This article is a stub[^<]*|Details will follow[^<]*)</em></p>", r'<p class="stub">\1</p>', body)
